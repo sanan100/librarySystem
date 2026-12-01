@@ -1,5 +1,6 @@
 class Book:
-    def __init__(self,bookId,title,author,pagecount):
+  try:
+    def __init__(self, bookId, title, author, pagecount):
         self.bookId = bookId
         self.title = title
         self.author = author
@@ -8,25 +9,22 @@ class Book:
 
     def showInfo(self):
         print(f"""
-        
         Id : {self.bookId}
         Title : {self.title}
         Author : {self.author}
-        PegaCount : {self.pagecount}
+        PageCount : {self.pagecount}
         """)
         if self.isAviable:
-            print("Status: Aviable")
+            print("Status: Available")
         else:
             print("Status: Borrowed")
-    
-    
+
     def borrow(self):
         if self.isAviable:
             self.isAviable = False
             print(f"{self.title} borrowed")
         else:
-            print("this book is already in the library")
-
+            print("this book is already borrowed")
 
     def returnBook(self):
         if not self.isAviable:
@@ -34,9 +32,5 @@ class Book:
             print(f"{self.title} returned")
         else:
             print("this book is already in the library")
-
-
-book1 = Book(1,"Clean code","robert Mardin",464)
-book2 = Book(2,"Clean code","Messi Mardin",324)
-book3 = Book(3,"Motherland","robert carlos",567)
-
+  except:
+    print("please enter correct data")

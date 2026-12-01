@@ -1,28 +1,29 @@
 class Student:
-    def __init__(self,studentID,name):
+  try:
+    def __init__(self, studentID, name):
         self.studentID = studentID
         self.name = name
-        self.borrwedBooks = []
+        self.borrowedBooks = []
 
-
-    
     def showInfo(self):
         print(f"""
-        
         Id : {self.studentID}
         Name : {self.name}
-        Borrowed books : {len(self.borrwedBooks)}
+        Borrowed books : {len(self.borrowedBooks)}
         """)
 
-    def borrowBook(self,book):
+    def borrowBook(self, book):
         if book.isAviable:
             book.borrow()
             self.borrowedBooks.append(book)
         else:
-            print("book is not aviable")
-    def returnBook(self,book):
-        if book in self.borrwedBooks:
-           book.returnBook()
-           self.borrwedBooks.remove(book)
+            print("Book is not available")
+
+    def returnBook(self, book):
+        if book in self.borrowedBooks:
+            book.returnBook()
+            self.borrowedBooks.remove(book)
         else:
-            print("book is not aviable...")
+            print("This student does not have this book")
+  except:
+    print("please enter correct data")
